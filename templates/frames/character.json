@@ -1,0 +1,13 @@
+{
+  "id": "template",
+  "displayName": "이름",
+  "description": "한 줄 설명",
+  "specVersion": 3,
+  "source": {
+    "type": "import",
+    "format": "frames",
+    "path": "source/frames",
+    "pixelScale": 1
+  },
+  "references": []
+}
