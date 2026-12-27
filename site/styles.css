@@ -48,11 +48,13 @@ h2,
 h3,
 p,
 ol,
+ul,
 fieldset {
   margin: 0;
 }
 
 ol,
+ul,
 fieldset {
   padding: 0;
   border: 0;
@@ -105,6 +107,11 @@ button.primary {
 
 button.primary:hover:not([aria-disabled='true']) {
   background: var(--berry-dark);
+}
+
+a {
+  color: var(--berry);
+  font-weight: 700;
 }
 
 button.link {
@@ -295,6 +302,33 @@ header {
   display: grid;
   gap: 6px;
   padding: 24px 28px 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* 글자는 작게 두고 누르는 자리만 넓힌다. */
+.brand button.link {
+  position: relative;
+  min-height: 44px;
+  margin: -10px -8px;
+  padding-inline: 8px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.brand button.link:hover {
+  background: none;
+}
+
+.fine {
+  color: var(--ink-soft);
+  font-size: 14px;
 }
 
 .wordmark {
@@ -496,6 +530,11 @@ dialog::backdrop {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+}
+
+.links a {
+  display: inline-block;
+  padding-block: 10px;
 }
 
 .steps {

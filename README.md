@@ -166,5 +166,5 @@ tests/        자동 테스트
 
 - `hatch-pet` 스킬은 Apache License 2.0으로 배포된다. 이 저장소에는 스킬의 파이썬 파일이 없고, `npm run pet official`이 컴퓨터에 설치된 것을 실행한다. 위 표의 값은 스킬의 문서와 스크립트에서 확인했다. 스킬에서 가져온 부분은 두 곳이다. `src/studio/install.ts`의 설치 절차는 `package_pet.py`를 TypeScript로 옮기고 고친 것이고, `.agents/skills/dot-pets/SKILL.md`의 연출 기준과 미리보기 확인 항목은 스킬 문서를 한국어로 요약한 것이다. 라이선스 전문은 `.agents/skills/dot-pets/LICENSE-hatch-pet.txt`에 있다.
 - 화면 제목에 쓰는 글꼴 [Galmuri](https://github.com/quiple/galmuri)는 SIL Open Font License 1.1로 배포된다. 라이선스 전문은 `src/web/assets/galmuri/LICENSE.txt`에 있다.
-- 웹 버전은 [jSquash](https://github.com/jamsinclair/jSquash)의 `@jsquash/webp`로 WebP를 만든다. Apache License 2.0으로 배포되고, 안에 든 libwebp는 BSD 라이선스를 따른다. 저장소에는 넣지 않고 `npm ci`로 받는다.
+- 웹 버전은 [jSquash](https://github.com/jamsinclair/jSquash)의 `@jsquash/webp`로 WebP를 만든다. Apache License 2.0으로 배포되고, 안에 든 libwebp는 BSD, Emscripten과 musl은 MIT 라이선스를 따른다. 저장소에는 넣지 않고 `npm ci`로 받는다. 패키지에 들어 있지 않은 Emscripten과 musl의 라이선스 원문은 `site/licenses/`에 있다. 웹 버전에 묶인 패키지와 글꼴의 라이선스 전문은 `npm run site:build`가 `licenses.txt`에 모으고, 화면의 "이 페이지에 대해"에서 열 수 있다.
 - 샘플 캐릭터 "똑이"와 템플릿 캐릭터는 이 저장소의 코드로 그린 창작물이다.

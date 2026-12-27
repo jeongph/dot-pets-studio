@@ -3,6 +3,7 @@ import { asSpecies, looksOf, looksSame, shuffled, type Dressed } from '../src/ma
 import { packPet, type PackedPet } from '../src/maker/pack.ts';
 import { DEFAULT_RECIPE, fromHash, MAX_NAME_LENGTH, readRecipe, toHash, type PetRecipe } from '../src/maker/recipe.ts';
 import { StudioError } from '../src/studio/errors.ts';
+import { AboutDialog } from './AboutDialog.tsx';
 import { Controls } from './Controls.tsx';
 import { Desk } from './Desk.tsx';
 import { InstallDialog } from './InstallDialog.tsx';
@@ -35,6 +36,7 @@ export function App() {
   const nameRef = useRef<HTMLInputElement>(null);
   const shuffleRef = useRef<HTMLButtonElement>(null);
   const [making, setMaking] = useState<Making>({ state: 'idle' });
+  const [about, setAbout] = useState(false);
   const small = useSyncExternalStore(watchNarrow, () => narrow.matches);
   // 색을 끌어 바꿀 때 작은 그림들이 무대를 늦추지 않게 한다.
   const deferred = useDeferredValue(recipe);
@@ -121,9 +123,15 @@ export function App() {
       </Desk>
       <main>
         <header>
-          <p className="wordmark">Dot Pets</p>
+          <div className="brand">
+            <p className="wordmark">Dot Pets</p>
+            <button type="button" className="link" onClick={() => setAbout(true)}>
+              이 페이지에 대해
+            </button>
+          </div>
           <h1>내 펫 만들기</h1>
           <p>우리 집 동물을 닮은 펫을 만들어 ChatGPT 데스크톱 앱에 띄워 보세요.</p>
+          <p className="fine">OpenAI와 관계없이 개인이 만든 도구예요.</p>
           <div className="start">
             <button ref={shuffleRef} type="button" onClick={surprise}>
               아무거나 골라 보기
@@ -159,6 +167,7 @@ export function App() {
           )}
         </footer>
       </main>
+      {about && <AboutDialog onClose={() => setAbout(false)} />}
       {making.state === 'done' && (
         <InstallDialog pet={making.pet} name={making.name} small={small} onSave={() => save(making.pet)} onClose={() => setMaking({ state: 'idle' })} />
       )}

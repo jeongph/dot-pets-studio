@@ -4,6 +4,7 @@ import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import type { TestContext } from 'node:test';
+import { chromium, type Browser } from 'playwright-core';
 import { v3 } from '../src/spec/index.ts';
 import { createManifest, serializeManifest, type PetManifest } from '../src/studio/manifest.ts';
 import { textEntry, type PetFiles } from '../src/studio/pet-zip.ts';
@@ -11,6 +12,16 @@ import { createImage, type RgbaImage } from '../src/studio/raster.ts';
 import { encodeLosslessWebp } from '../src/studio/webp.ts';
 
 export const projectRoot = path.resolve(import.meta.dirname, '..');
+
+/** 컴퓨터에 설치된 Chrome을 띄운다. 없으면 null을 돌려주어 건너뛰게 하지만, 배포를 막아야 하는 CI에서는 실패로 본다. */
+export async function launchChrome(): Promise<Browser | null> {
+  try {
+    return await chromium.launch({ channel: 'chrome', headless: true });
+  } catch (error) {
+    if (!process.env.CI && error instanceof Error && error.message.includes('is not found')) return null;
+    throw error;
+  }
+}
 
 export async function temporaryDir(t: TestContext): Promise<string> {
   const dir = await mkdtemp(path.join(tmpdir(), 'dot-pets-test-'));

@@ -1,20 +1,19 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
-import { chromium, type Browser, type Page } from 'playwright-core';
+import type { Browser, Page } from 'playwright-core';
 import { createServer, type ViteDevServer } from 'vite';
 import { looksOf, looksSame } from '../src/maker/looks.ts';
 import { DEFAULT_RECIPE, fromHash, toHash, type PetRecipe } from '../src/maker/recipe.ts';
 import { v3 } from '../src/spec/index.ts';
-import { projectRoot } from './helpers.ts';
+import { launchChrome, projectRoot } from './helpers.ts';
 
-/** 컴퓨터에 설치된 Chrome으로 화면을 확인한다. Chrome이 없으면 건너뛴다. */
 let server: ViteDevServer;
 let browser: Browser | null = null;
 let url = '';
 
 before(async () => {
-  browser = await chromium.launch({ channel: 'chrome', headless: true }).catch(() => null);
+  browser = await launchChrome();
   if (!browser) return;
   server = await createServer({ configFile: path.join(projectRoot, 'vite.site.config.ts'), server: { port: 0, strictPort: false }, logLevel: 'error' });
   await server.listen();
@@ -99,7 +98,7 @@ screen('터치로 창 바깥을 눌러도 뒤에 있는 단추는 눌리지 않�
 /** 화면의 펫은 주소에도 남는다. */
 const now = async (page: Page) => fromHash(await page.evaluate(() => window.location.hash))!;
 /** 선택지는 화면이 한가할 때 다시 그리므로 눌린 단추가 바뀔 때까지 기다린다. */
-const chosen = (page: Page, name: string) => page.getByRole('button', { name, exact: true, pressed: true }).waitFor({ timeout: 5000 });
+const chosen = (page: Page, name: string) => page.getByRole('button', { name, exact: true, pressed: true }).waitFor();
 const press = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click();
 const noticeOf = (page: Page) => page.getByRole('status').innerText();
 const lookOf = (species: PetRecipe['species'], name: string) => looksOf(DEFAULT_RECIPE, species).find(({ label }) => label === name)!.recipe;
@@ -177,7 +176,7 @@ screen('목록에서 닮은 모습을 고르면 이름과 소품은 두고 갈�
   assert.deepEqual(await now(page), { ...lookOf('cat', '턱시도'), ...mine });
 
   await press(page, '토끼');
-  await list.getByRole('button', { name: '하바나' }).waitFor({ timeout: 5000 });
+  await list.getByRole('button', { name: '하바나' }).waitFor();
   assert.deepEqual(await labels(), looksOf(DEFAULT_RECIPE, 'rabbit').map(({ label }) => label));
 });
 
