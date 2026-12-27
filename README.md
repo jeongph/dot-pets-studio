@@ -130,7 +130,7 @@ npm run pet -- import my-pet --from ~/.codex/pets/my-pet
 npm run pet install my-pet
 ```
 
-`${CODEX_HOME:-$HOME/.codex}/pets/my-pet/`에 설치한다. 같은 이름의 펫이 있으면 설치하지 않고 멈춘다. 빌드 결과(`versions/v3/`)가 있을 때는 ZIP이 지금 캐릭터 파일이나 빌드와 다른 이전 내용인지도 비교해, 다르면 멈춘다. 새 버전을 나란히 설치하려면 `npm run pet -- install my-pet --as my-pet-2`를 쓴다. 설치한 뒤 앱의 Settings > Pets에서 Refresh를 누르고 고른다.
+`${CODEX_HOME:-$HOME/.codex}/pets/my-pet/`에 설치한다. 같은 이름의 펫이 있으면 설치하지 않고 멈춘다. 빌드 결과(`versions/v3/`)가 있을 때는 ZIP이 지금 캐릭터 파일이나 빌드와 다른 이전 내용인지도 비교해, 다르면 멈춘다. 새 버전을 나란히 설치하려면 `npm run pet -- install my-pet --as my-pet-2`를 쓴다. 설치한 뒤 앱의 Settings > Pets에서 Refresh를 누르고 고른다. 펫이 보이지 않으면 채팅창에 `/pet`을 입력한다.
 
 ## 규격과 근거
 

@@ -83,6 +83,19 @@ screen('창을 어떻게 닫아도 초점이 창을 연 단추로 돌아간다',
   }
 });
 
+for (const [system, label, userAgent] of [
+  ['Mac', '직접 넣기(Mac)', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'],
+  ['Windows', '직접 넣기(Windows, 시험 중)', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'],
+  ['휴대폰', '직접 넣기(Mac)', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)'],
+] as const) {
+  screen(`${system}에서 열면 직접 넣는 방법을 먼저 보여 준다`, async (page) => {
+    const { dialog } = await openInstall(page);
+    const ways = dialog.getByRole('group', { name: '넣는 방법' });
+    assert.equal(await ways.getByRole('button', { pressed: true }).innerText(), label);
+    assert.match(await ways.getByRole('button').last().innerText(), /^앱에 부탁하기/);
+  }, { userAgent });
+}
+
 screen('터치로 창 바깥을 눌러도 뒤에 있는 단추는 눌리지 않는다', async (page) => {
   const { x, y, width, height } = (await page.getByRole('button', { name: '내 펫 내려받기' }).boundingBox())!;
   const { dialog } = await openInstall(page, 'tap');

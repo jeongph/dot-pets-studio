@@ -3,13 +3,16 @@ import type { PackedPet } from '../src/maker/pack.ts';
 import { installPrompt } from '../src/maker/prompt.ts';
 import { CopyText, Modal } from './Modal.tsx';
 
-type Way = 'ask' | 'mac' | 'windows';
+type Way = 'mac' | 'windows' | 'ask';
 
 const WAYS: ReadonlyArray<{ id: Way; label: string }> = [
-  { id: 'ask', label: '앱에 부탁하기(시험 중)' },
   { id: 'mac', label: '직접 넣기(Mac)' },
   { id: 'windows', label: '직접 넣기(Windows, 시험 중)' },
+  { id: 'ask', label: '앱에 부탁하기(시험 중)' },
 ];
+
+/** 지금 쓰는 컴퓨터에 맞는 방법을 먼저 보여 준다. 휴대폰처럼 알 수 없으면 앱에서 확인한 Mac의 방법을 보여 준다. */
+const firstWay = (): Way => (navigator.userAgent.includes('Windows') ? 'windows' : 'mac');
 
 interface Props {
   pet: PackedPet;
@@ -33,7 +36,7 @@ function MoveFolder({ id }: { id: string }) {
 }
 
 export function InstallDialog({ pet, name, small, onSave, onClose }: Props) {
-  const [way, setWay] = useState<Way>('ask');
+  const [way, setWay] = useState<Way>(firstWay);
   return (
     <Modal title={`${name}, 앱에 데려가기`} onClose={onClose}>
       <p>
@@ -103,6 +106,9 @@ export function InstallDialog({ pet, name, small, onSave, onClose }: Props) {
         <li>
           <h3>앱에서 펫을 고르세요</h3>
           <p>Settings &gt; Pets에서 새로 고침 아이콘(Refresh)을 누르고 목록에서 ‘{name}’ 펫을 고르세요.</p>
+          <p>
+            펫이 화면에 보이지 않으면 채팅창에 <code>/pet</code>을 입력하세요. 한 번 더 입력하면 숨겨집니다.
+          </p>
         </li>
       </ol>
     </Modal>
