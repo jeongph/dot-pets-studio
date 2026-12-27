@@ -21,12 +21,16 @@ npm run check       # 타입 검사와 자동 테스트. 웹 버전 화면은 �
 
 ## 웹 버전(시제품)
 
+설치 없이 브라우저에서 바로 쓸 수 있다: https://jeongph.github.io/dot-pets-studio/
+
 고양이, 강아지, 토끼를 골라 펫을 만드는 화면이다. 턱시도, 시바, 롭이어처럼 흔한 모습 가운데 닮은 것을 고른 뒤 털색, 무늬, 귀, 꼬리, 소품을 바꾼다. 그림은 코드가 77칸을 모두 그리고, 검사와 ZIP 만들기까지 브라우저 안에서 끝난다. 서버로 보내는 것은 없다.
 
 ```bash
 npm run site        # http://127.0.0.1:5189
 npm run site:build  # .vite/site에 정적 파일 만들기
 ```
+
+`main`에 올라간 코드는 GitHub Actions가 검사한 뒤 GitHub Pages에 배포한다(`.github/workflows/pages.yml`).
 
 받은 ZIP은 이 저장소의 도구로 만든 ZIP과 같은 구조다. `npm run pet -- import my-pet --from <받은 ZIP>`으로 가져와 이어서 다룰 수 있다. ChatGPT 데스크톱 앱에 넣는 방법은 내려받은 뒤 화면에 나온다. 그 가운데 "앱에 부탁하기"와 Windows의 폴더 위치는 아직 실제로 확인하지 않았다.
 
