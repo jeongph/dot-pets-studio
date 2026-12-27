@@ -14,10 +14,23 @@ Node.js 22.18 이상이 필요하다. TypeScript를 따로 변환하지 않고 N
 npm ci
 npm run sample      # 샘플 "똑이"를 빌드하고 검사해 dist/ttoki-v3.zip을 만든다
 npm run dev         # 미리보기: http://127.0.0.1:5188
-npm run check       # 타입 검사와 자동 테스트
+npm run check       # 타입 검사와 자동 테스트. 웹 버전 화면은 설치된 Chrome으로 확인하고, 없으면 건너뛴다
 ```
 
 5188번 포트를 이미 쓰고 있으면 `PORT=5190 npm run dev`처럼 바꾼다.
+
+## 웹 버전(시제품)
+
+고양이, 강아지, 토끼를 골라 펫을 만드는 화면이다. 턱시도, 시바, 롭이어처럼 흔한 모습 가운데 닮은 것을 고른 뒤 털색, 무늬, 귀, 꼬리, 소품을 바꾼다. 그림은 코드가 77칸을 모두 그리고, 검사와 ZIP 만들기까지 브라우저 안에서 끝난다. 서버로 보내는 것은 없다.
+
+```bash
+npm run site        # http://127.0.0.1:5189
+npm run site:build  # .vite/site에 정적 파일 만들기
+```
+
+받은 ZIP은 이 저장소의 도구로 만든 ZIP과 같은 구조다. `npm run pet -- import my-pet --from <받은 ZIP>`으로 가져와 이어서 다룰 수 있다. ChatGPT 데스크톱 앱에 넣는 방법은 내려받은 뒤 화면에 나온다. 그 가운데 "앱에 부탁하기"와 Windows의 폴더 위치는 아직 실제로 확인하지 않았다.
+
+고를 수 있는 값은 `src/maker/recipe.ts`에 있다. 값을 더하면 화면에 나온다. 동물마다 몸의 구조가 달라 그리는 코드는 `cat.ts`, `dog.ts`, `rabbit.ts`로 나뉘고, 털 무늬는 `coat.ts`, 자세는 `poses.ts`에 있다. 목록에 나오는 모습은 `looks.ts`에 있다.
 
 ## 명령
 
@@ -139,6 +152,8 @@ npm run pet install my-pet
 src/spec/     규격, 재생 시간, 방향 계산. 화면과 서버가 함께 쓴다.
 src/studio/   제작, 검사, ZIP, 설치, 공식 도구 확인, CLI, 로컬 API
 src/web/      미리보기 화면(React)
+src/maker/    웹 버전이 펫을 그리고 ZIP으로 묶는 코드. Node 전용 기능을 쓰지 않는다.
+site/         웹 버전 화면(React)
 templates/    새 캐릭터 템플릿
 tests/        자동 테스트
 ```
@@ -151,4 +166,5 @@ tests/        자동 테스트
 
 - `hatch-pet` 스킬은 Apache License 2.0으로 배포된다. 이 저장소에는 스킬의 파이썬 파일이 없고, `npm run pet official`이 컴퓨터에 설치된 것을 실행한다. 위 표의 값은 스킬의 문서와 스크립트에서 확인했다. 스킬에서 가져온 부분은 두 곳이다. `src/studio/install.ts`의 설치 절차는 `package_pet.py`를 TypeScript로 옮기고 고친 것이고, `.agents/skills/dot-pets/SKILL.md`의 연출 기준과 미리보기 확인 항목은 스킬 문서를 한국어로 요약한 것이다. 라이선스 전문은 `.agents/skills/dot-pets/LICENSE-hatch-pet.txt`에 있다.
 - 화면 제목에 쓰는 글꼴 [Galmuri](https://github.com/quiple/galmuri)는 SIL Open Font License 1.1로 배포된다. 라이선스 전문은 `src/web/assets/galmuri/LICENSE.txt`에 있다.
+- 웹 버전은 [jSquash](https://github.com/jamsinclair/jSquash)의 `@jsquash/webp`로 WebP를 만든다. Apache License 2.0으로 배포되고, 안에 든 libwebp는 BSD 라이선스를 따른다. 저장소에는 넣지 않고 `npm ci`로 받는다.
 - 샘플 캐릭터 "똑이"와 템플릿 캐릭터는 이 저장소의 코드로 그린 창작물이다.

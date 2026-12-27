@@ -424,6 +424,6 @@ test('웹 버전이 쓰는 코드는 Node 전용 모듈을 불러오지 않는�
       if (target!.startsWith('.')) await visit(path.resolve(path.dirname(file), target!));
     }
   };
-  await visit(path.join(projectRoot, 'src/maker/pack.ts'));
+  await visit(path.join(projectRoot, 'site/App.tsx'));
   assert.ok([...seen].some((file) => file.endsWith('src/studio/inspect.ts')));
 });
