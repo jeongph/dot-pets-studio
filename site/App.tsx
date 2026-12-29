@@ -45,8 +45,8 @@ export function App() {
   useEffect(() => window.history.replaceState(null, '', toHash(recipe)), [recipe]);
 
   /** 페이지를 열어 둔 채로 다른 펫의 주소를 넣거나 뒤로 가면, 브라우저가 페이지를 다시 열지 않고 주소만 바꾼다. */
-  const openAddress = useEffectEvent(() => {
-    const next = fromHash(window.location.hash);
+  const openAddress = useEffectEvent((url: string) => {
+    const next = fromHash(new URL(url).hash);
     if (!next) {
       window.history.replaceState(null, '', toHash(recipe));
       return;
@@ -54,9 +54,10 @@ export function App() {
     setRecipe(next);
     setPast([]);
     setNotice(null);
+    setMaking((now) => (now.state === 'nameless' ? { state: 'idle' } : now));
   });
   useEffect(() => {
-    const listener = () => openAddress();
+    const listener = (event: HashChangeEvent) => openAddress(event.newURL);
     window.addEventListener('hashchange', listener);
     return () => window.removeEventListener('hashchange', listener);
   }, []);
@@ -115,8 +116,8 @@ export function App() {
       // 이름을 다듬어 주소에 남는 값과 파일에 드는 값을 같게 한다.
       const final = readRecipe(recipe)!;
       const pet = await packPet(final, await loadCodec());
-      // 만드는 동안 고친 것이 있으면 그대로 둔다.
-      setRecipe((now) => (now === recipe ? final : now));
+      // 만드는 동안 고친 것은 그대로 둔다.
+      setRecipe((now) => (now.name === recipe.name ? { ...now, name: final.name } : now));
       save(pet);
       setMaking({ state: 'done', pet, name: final.name });
     } catch (error) {

@@ -272,6 +272,14 @@ screen('열어 둔 채로 다른 펫의 주소를 넣으면 그 펫으로 바뀐
   await page.goBack();
   await chosen(page, '턱시도');
   assert.equal(await nameBox.inputValue(), '치즈');
+  // 이름이 있는 펫을 열면 이름을 적어 달라는 말이 남지 않는다.
+  await nameBox.fill('');
+  await press(page, '내 펫 내려받기');
+  await page.getByText('펫의 이름을 적어 주세요.').waitFor();
+  await page.evaluate((hash) => (window.location.hash = hash), toHash(pet));
+  await page.getByText('펫의 이름을 적어 주세요.').waitFor({ state: 'detached' });
+  await page.evaluate((hash) => (window.location.hash = hash), toHash(mine));
+  await chosen(page, '턱시도');
   // 읽을 수 없는 주소는 지금 펫의 주소로 되돌려, 새로 고쳐도 펫이 남게 한다.
   await page.evaluate(() => (window.location.hash = '#pet=%'));
   await page.waitForFunction((hash) => window.location.hash === hash, toHash(mine));
@@ -294,4 +302,15 @@ screen('내려받을 파일을 만드는 동안 고친 것이 남는다', async 
   await downloaded;
   await page.getByRole('dialog', { name: '치즈, 앱에 데려가기' }).waitFor();
   assert.deepEqual(await now(page), mine);
+});
+
+screen('내려받으면 이름 칸과 주소의 이름도 파일에 든 이름과 같아진다', async (page) => {
+  const nameBox = page.getByRole('textbox', { name: '이름' });
+  await nameBox.fill('  나비   공주 ');
+  const downloaded = page.waitForEvent('download');
+  await press(page, '내 펫 내려받기');
+  await downloaded;
+  await page.getByRole('dialog', { name: '나비 공주, 앱에 데려가기' }).waitFor();
+  assert.equal(await nameBox.inputValue(), '나비 공주');
+  assert.equal((await now(page)).name, '나비 공주');
 });
