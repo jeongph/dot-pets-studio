@@ -71,6 +71,9 @@ test('이름은 한 줄로 다듬고 길이를 맞춘다', () => {
   const nameOf = (name: unknown) => readRecipe({ ...DEFAULT_RECIPE, name })!.name;
   assert.equal(nameOf('  나비\n\u0000 공주 '), '나비 공주');
   assert.equal([...nameOf('🐱'.repeat(50))].length, MAX_NAME_LENGTH);
+  // 검은 고양이처럼 여러 글자를 이어 만든 이모지는 풀지 않는다. 이모지를 잇지 않는 연결 문자는 지운다.
+  for (const name of ['까망 🐈\u200d⬛', '👩🏽\u200d💻 집사', '🏳️\u200d🌈']) assert.equal(nameOf(name), name);
+  assert.equal(nameOf('나\u200d비\u200d'), '나 비');
 });
 
 test('물려받은 속성 이름은 값으로 치지 않는다', () => {

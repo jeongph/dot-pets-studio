@@ -1,4 +1,4 @@
-import { useDeferredValue, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useDeferredValue, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from 'react';
 import { asSpecies, looksOf, looksSame, shuffled, type Dressed } from '../src/maker/looks.ts';
 import { packPet, type PackedPet } from '../src/maker/pack.ts';
 import { DEFAULT_RECIPE, fromHash, MAX_NAME_LENGTH, readRecipe, toHash, type PetRecipe } from '../src/maker/recipe.ts';
@@ -43,6 +43,23 @@ export function App() {
 
   // 새로 고쳐도 만들던 펫이 남는다.
   useEffect(() => window.history.replaceState(null, '', toHash(recipe)), [recipe]);
+
+  /** 페이지를 열어 둔 채로 다른 펫의 주소를 넣거나 뒤로 가면, 브라우저가 페이지를 다시 열지 않고 주소만 바꾼다. */
+  const openAddress = useEffectEvent(() => {
+    const next = fromHash(window.location.hash);
+    if (!next) {
+      window.history.replaceState(null, '', toHash(recipe));
+      return;
+    }
+    setRecipe(next);
+    setPast([]);
+    setNotice(null);
+  });
+  useEffect(() => {
+    const listener = () => openAddress();
+    window.addEventListener('hashchange', listener);
+    return () => window.removeEventListener('hashchange', listener);
+  }, []);
 
   /** 지금 모습을 되돌릴 수 있게 남기고 바꾼다. 색을 끄는 동안에는 끌기 전의 모습만 남긴다. */
   const replace = (next: PetRecipe, text: string | null, dragging: string | null = null) => {
@@ -98,7 +115,8 @@ export function App() {
       // 이름을 다듬어 주소에 남는 값과 파일에 드는 값을 같게 한다.
       const final = readRecipe(recipe)!;
       const pet = await packPet(final, await loadCodec());
-      setRecipe(final);
+      // 만드는 동안 고친 것이 있으면 그대로 둔다.
+      setRecipe((now) => (now === recipe ? final : now));
       save(pet);
       setMaking({ state: 'done', pet, name: final.name });
     } catch (error) {
