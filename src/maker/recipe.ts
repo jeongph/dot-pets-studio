@@ -243,11 +243,14 @@ export function labelOf(recipe: PetRecipe, field: ChoiceField): string {
   return CHOICES[field].options.find((option) => option.value === recipe[field])!.label;
 }
 
+/** 제어 문자처럼 이름에 남기지 않을 글자. 검은 고양이 이모지처럼 이모지를 잇는 U+200D는 남긴다. */
+const HIDDEN = /([\p{Extended_Pictographic}\p{Emoji_Modifier}\ufe0f]\u200d(?=\p{Extended_Pictographic}))|[\p{C}\p{Zl}\p{Zp}]/gu;
+
 /** 제어 문자를 지우고 길이를 맞춘다. 비어 있으면 null */
 function cleanName(value: unknown): string | null {
   if (typeof value !== 'string') return null;
-  const text = value.replace(/[\p{C}\p{Zl}\p{Zp}]/gu, ' ').replace(/\s+/g, ' ').trim();
-  return [...text].slice(0, MAX_NAME_LENGTH).join('').trim() || null;
+  const text = value.replace(HIDDEN, (_, joined?: string) => joined ?? ' ').replace(/\s+/g, ' ').trim();
+  return [...text].slice(0, MAX_NAME_LENGTH).join('').replace(/\u200d$/, '').trim() || null;
 }
 
 /** 바깥에서 온 값을 읽는다. 모르는 값은 기본값으로 채운다. */
